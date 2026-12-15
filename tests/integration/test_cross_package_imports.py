@@ -16,14 +16,16 @@ in its source tree. Two outcomes:
   (which installs every peer) catches cross-package renames.
 """
 
+import importlib
+
 import pytest
 
 # ===== AUTO-GENERATED: cross-package imports =====
 CROSS_PACKAGE_IMPORTS = [
     "scitex",
     "scitex_dev",
-    "scitex_io._load",
-    "scitex_io._save",
+    "scitex_io",
+    "scitex_logging",
     "scitex_sh",
 ]
 # ===== END AUTO-GENERATED =====
@@ -32,8 +34,10 @@ CROSS_PACKAGE_IMPORTS = [
 @pytest.mark.parametrize("module_name", CROSS_PACKAGE_IMPORTS)
 def test_cross_package_dependency_imports_cleanly(module_name):
     """Importing scitex-resource's declared cross-package dependency must succeed."""
-    # Arrange
+    # Arrange: skip only when the peer distribution itself is absent; a
+    # missing SUBMODULE of an installed peer is a rename and must fail.
+    pytest.importorskip(module_name.split(".")[0])
     # Act
-    module = pytest.importorskip(module_name)
+    module = importlib.import_module(module_name)
     # Assert
     assert module is not None

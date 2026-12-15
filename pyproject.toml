@@ -24,6 +24,7 @@ dependencies = [
     "psutil",
     "PyYAML",
     "matplotlib",
+    "scitex-logging>=0.3.0",  # package-owned logging/stdout (PS-220)
     "scitex-dev>=0.11.7",  # try_import_optional helper (src/_utils/_get_env_info.py)
     # `fastmcp` is a HARD core dep — the `scitex-resource` console-script
     # transitively imports it at module-load on the MCP server reachability

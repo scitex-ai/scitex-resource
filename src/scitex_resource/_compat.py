@@ -8,6 +8,10 @@ from __future__ import annotations
 import os
 import sys
 
+import scitex_logging as slogging
+
+_out = slogging.getPlainConsole(__name__)
+
 
 def readable_bytes(num_bytes: float | int, suffix: str = "B") -> str:
     """Human-readable byte size (e.g. 1024 → '1.0KiB'). Vendored from scitex.str."""
@@ -26,7 +30,7 @@ fmt_size = readable_bytes
 def printc(text: str, c: str = "white") -> None:
     """Colored print — vendored from scitex.str.printc. Respects NO_COLOR + TTY."""
     if os.environ.get("NO_COLOR") or not sys.stdout.isatty():
-        print(text)
+        _out.emit(text)
         return
     codes = {
         "red": "\033[31m",
@@ -37,4 +41,4 @@ def printc(text: str, c: str = "white") -> None:
         "cyan": "\033[36m",
         "white": "\033[37m",
     }
-    print(f"{codes.get(c, '')}{text}\033[0m")
+    _out.emit(f"{codes.get(c, '')}{text}\033[0m")

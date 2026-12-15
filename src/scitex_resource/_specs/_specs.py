@@ -10,9 +10,10 @@ This script provides detailed system information including system basics, boot t
 import platform as _platform
 import sys
 from datetime import datetime as _datetime
-from pprint import pprint
+from pprint import pformat
 
 import psutil as _psutil
+import scitex_logging as slogging
 
 # NOTE: ``yaml`` is imported lazily inside the ``yaml=True`` branch of
 # ``get_specs`` (its only use). This module is on the ``_mcp.server`` import
@@ -102,7 +103,7 @@ def get_specs(
         collected_info = _yaml.dump(collected_info, sort_keys=False)
 
     if verbose:
-        pprint(collected_info)
+        slogging.getPlainConsole(__name__).emit(pformat(collected_info))
 
     return collected_info
 
