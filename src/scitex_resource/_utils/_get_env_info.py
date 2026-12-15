@@ -458,9 +458,10 @@ def get_pretty_env_info():
 
 
 def main():
-    print("Collecting environment information...")
-    output = get_pretty_env_info()
-    print(output)
+    import scitex_logging as slogging
+
+    slogging.getLogger(__name__).info("Collecting environment information...")
+    slogging.getPlainConsole(__name__).emit(get_pretty_env_info())
 
 
 if __name__ == "__main__":

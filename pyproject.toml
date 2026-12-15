@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scitex-resource"
-version = "0.4.3"
+version = "0.4.5"
 description = "System resource info, processor usage logging, RAM limit — standalone module from the SciTeX ecosystem"
 readme = "README.md"
 license = "AGPL-3.0-only"
@@ -24,6 +24,7 @@ dependencies = [
     "psutil",
     "PyYAML",
     "matplotlib",
+    "scitex-logging>=0.3.0",  # package-owned logging/stdout (PS-220)
     "scitex-dev>=0.11.7",  # try_import_optional helper (src/_utils/_get_env_info.py)
     # `fastmcp` is a HARD core dep — the `scitex-resource` console-script
     # transitively imports it at module-load on the MCP server reachability
@@ -57,6 +58,9 @@ docs = [
 ]
 all = [
     "scitex-resource[sh]",
+    "scitex-resource[cli]",
+    "scitex-resource[dev]",
+    "scitex-resource[docs]",
 ]
 
 [project.scripts]
