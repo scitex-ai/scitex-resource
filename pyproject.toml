@@ -98,5 +98,10 @@ line-length = 88
 select = ["E", "W", "F", "I"]
 ignore = ["E501"]
 
+[tool.scitex_dev]
+# Set by Windows and by a CUDA installation, not by this package; the
+# environment report only reads them.
+env_allowlist = ["CUDNN_LIBRARY", "PROGRAMFILES", "SYSTEMROOT"]
+
 [tool.scitex-linter]
 library_dirs = ["src", "tests", "examples", "apps", "config", "docs"]

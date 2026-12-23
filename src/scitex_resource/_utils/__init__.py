@@ -22,7 +22,7 @@ for filename in os.listdir(current_dir):
                 if not name.startswith("_"):
                     globals()[name] = obj
             # Also import specific module-level variables
-            elif name in ["TORCH_AVAILABLE", "env_info_fmt"]:
+            elif name in ["env_info_fmt"]:
                 globals()[name] = obj
 
 # Clean up temporary variables
