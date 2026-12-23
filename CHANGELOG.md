@@ -7,6 +7,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- perf(import): ``torch`` is loaded only when the environment report needs it.
+  Importing the MCP server took seconds because of it, so under load
+  ``scitex serve`` gave up waiting and offered no ``resource`` tools.
 - fix(local-state): default log path now resolves under ``~/.scitex/resource/runtime/``
   instead of ``/tmp/scitex/``, aligning with the ecosystem local-state-directories
   convention.
