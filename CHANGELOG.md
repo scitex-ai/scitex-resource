@@ -7,6 +7,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-25
+
+- fix(ci): the release script finds the CI container on the current runners and
+  accepts only the Apptainer builds and the image that were checked.
 - perf(import): ``torch`` is loaded only when the environment report needs it.
   Importing the MCP server took seconds because of it, so under load
   ``scitex serve`` gave up waiting and offered no ``resource`` tools.
