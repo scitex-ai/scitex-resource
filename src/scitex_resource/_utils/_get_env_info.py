@@ -11,8 +11,15 @@ from collections import namedtuple
 
 from scitex_dev import try_import_optional
 
-torch = try_import_optional("torch")
-TORCH_AVAILABLE = torch is not None
+
+def _load_torch():
+    """Return ``torch``, or ``None`` when it is not installed.
+
+    Loaded on demand: importing torch takes seconds, and importing this module
+    must not. That time made ``scitex serve`` give up on this package's tools.
+    """
+    return try_import_optional("torch")
+
 
 # System Environment Information
 SystemEnv = namedtuple(
@@ -117,12 +124,13 @@ def get_nvidia_driver_version(run_lambda):
 
 
 def get_gpu_info(run_lambda):
+    torch = _load_torch()
     if get_platform() == "darwin" or (
-        TORCH_AVAILABLE
+        torch is not None
         and hasattr(torch.version, "hip")
         and torch.version.hip is not None
     ):
-        if TORCH_AVAILABLE and torch.cuda.is_available():
+        if torch is not None and torch.cuda.is_available():
             return torch.cuda.get_device_name(None)
         return None
     smi = get_nvidia_smi()
@@ -299,7 +307,8 @@ def get_env_info():
     run_lambda = run
     pip_version, pip_list_output = get_pip_packages(run_lambda)
 
-    if TORCH_AVAILABLE:
+    torch = _load_torch()
+    if torch is not None:
         version_str = torch.__version__
         debug_mode_str = str(torch.version.debug)
         cuda_available_str = str(torch.cuda.is_available())
@@ -420,8 +429,9 @@ def pretty_str(envinfo):
     all_dynamic_cuda_fields_missing = all(
         mutable_dict[field] is None for field in dynamic_cuda_fields
     )
+    torch = _load_torch()
     if (
-        TORCH_AVAILABLE
+        torch is not None
         and not torch.cuda.is_available()
         and all_dynamic_cuda_fields_missing
     ):
